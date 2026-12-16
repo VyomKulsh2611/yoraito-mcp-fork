@@ -20,9 +20,20 @@ ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 
 
+def check_versions(version: str) -> None:
+    """The server names its version in every MCP hello and in `yoraito-mcp list`. Build only when it is the
+    version the bundle is released as (extension 0.1.0 shipped a server reporting 0.1.0.dev0)."""
+    from yoraito_mcp import __version__
+
+    if __version__ != version:
+        raise SystemExit(f"manifest.json is {version} but yoraito_mcp.__version__ is {__version__}; "
+                         "set both to the release version")
+
+
 def main() -> None:
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
     version = manifest["version"]
+    check_versions(version)
 
     shutil.rmtree(BUILD, ignore_errors=True)
     subprocess.run(
