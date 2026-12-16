@@ -13,7 +13,7 @@
   "homepage": "https://yoraito.ai",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YoraitoAI/yoraito-model-diff"
+    "url": "https://github.com/YoraitoAI/yoraito-mcp"
   },
   "license": "AGPL-3.0-only",
   "icon": "icon.png",

@@ -11,6 +11,7 @@ from yoraito_core.mcp import ToolAudit
 
 from yoraito_mcp import cli, server
 from yoraito_mcp.registry import PackSpec
+from yoraito_mcp import __version__
 
 
 @pytest.fixture
@@ -24,7 +25,7 @@ def installed(monkeypatch):
 def test_list_shows_packs_tools_skills_prompts_and_failures(installed, isolated_home, capsys):
     cli.main(["list"])
     out = capsys.readouterr().out
-    assert out.splitlines()[:2] == ["yoraito-mcp 0.1.0.dev0 (pack contract 1)",
+    assert out.splitlines()[:2] == [f"yoraito-mcp {__version__} (pack contract 1)",
                                     f"audit log: {isolated_home / 'mcp' / 'tool_calls.jsonl'}"]
     block = out.split("\n\n")[1].splitlines()
     assert block == [
